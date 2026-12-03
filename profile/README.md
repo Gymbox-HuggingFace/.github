@@ -1,4 +1,4 @@
-# Gymbox HuggingFace
+# Gymbox-Tech-HuggingFace
 
 Organización oficial de **Gymbox-Tech** dedicada al desarrollo, experimentación y despliegue de modelos, datasets y aplicaciones (*Spaces*) en **Hugging Face**.
 
