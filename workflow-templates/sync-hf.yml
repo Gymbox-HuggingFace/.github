@@ -1,0 +1,25 @@
+# Plantilla: copia este archivo a `.github/workflows/sync-hf.yml` en el repo que quieras sincronizar con Hugging Face.
+# Requiere tener guardado el secreto `HF_TOKEN` en la organización Gymbox-HuggingFace.
+name: Sync to Hugging Face
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          lfs: true
+
+      - name: Push to Hugging Face Space/Repo
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          pip install -U huggingface_hub
+          hf auth login --token "$HF_TOKEN"
+          # Ejemplo: hf upload CarlosDotty/nombre-del-repo . --repo-type space

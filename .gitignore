@@ -1,0 +1,32 @@
+# Entornos y secretos
+.env
+.env.*
+*.key
+*.pem
+
+# Python / venv / caché
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Modelos, pesos y datos pesados (gestionados con `hf` CLI)
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.gguf
+*.onnx
+*.ckpt
+.cache/huggingface/
+
+# Sistema / IDEs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Script local de configuración inicial
+setup-org.ps1
